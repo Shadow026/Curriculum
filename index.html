@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-	<button class="pdf-btn" onclick="exportPDF()">
-    📄 Exportar a PDF
-	</button>
+	
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CV - Francisco Javier Saravia Saravia</title>
@@ -186,9 +184,30 @@
 }
   </style>
 </head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
 function exportPDF() {
-    window.print();
+
+    const element = document.querySelector('.cv-container');
+
+    const options = {
+        margin: 0.3,
+        filename: 'Francisco_Saravia_CV.pdf',
+        image: {
+            type: 'jpeg',
+            quality: 1
+        },
+        html2canvas: {
+            scale: 2
+        },
+        jsPDF: {
+            unit: 'in',
+            format: 'letter',
+            orientation: 'portrait'
+        }
+    };
+
+    html2pdf().set(options).from(element).save();
 }
 </script>
 <body>
