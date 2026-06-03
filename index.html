@@ -1,250 +1,351 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width,initial-scale=1" />
-	<title>Currículum — Francisco Javier Saravia Saravia</title>
+	<button class="pdf-btn" onclick="exportPDF()">
+    📄 Exportar a PDF
+	</button>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV - Francisco Javier Saravia Saravia</title>
 
-	<!-- Añadir fuente estilo píxel -->
-	<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-	<style>
-		:root{
-			--bg-dark-1:#0f0620; --bg-dark-2:#2a0f4d; --accent:#9b5cf6; --accent-2:#ff6bcb; --accent-3:#6dd3ff; --muted:#000000;
-			--card:#ffffff; --maxw:900px; --radius:10px; --padding:20px;
-		}
-		html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,system-ui,-apple-system,Arial; background:var(--bg); color:#000000;}
-		/* fondo morado oscuro con texturas sutiles */
-		body{
-			background: linear-gradient(180deg, var(--bg-dark-1) 0%, var(--bg-dark-2) 60%);
-			min-height:100vh;
-			color: #000000;
-		}
-		.container{max-width:var(--maxw);margin:28px auto;padding:18px;position:relative;}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #eef2f7;
+      color: #1f2937;
+      line-height: 1.5;
+    }
 
-		/* elementos decorativos animados detrás de la tarjeta */
-		.decor{position:absolute;inset:0;pointer-events:none;z-index:0}
-		.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:0.9;mix-blend-mode:screen}
-		.blob.b1{width:420px;height:420px;left:-80px;top:-60px;background:radial-gradient(circle at 20% 20%, rgba(155,92,246,0.9), rgba(99,36,201,0.6) 40%, transparent 60%);animation:float1 12s ease-in-out infinite}
-		.blob.b2{width:360px;height:360px;right:-100px;top:40px;background:radial-gradient(circle at 80% 20%, rgba(255,107,203,0.85), rgba(255,84,121,0.5) 40%, transparent 60%);animation:float2 14s ease-in-out infinite}
-		.blob.b3{width:260px;height:260px;left:20%;bottom:-80px;background:radial-gradient(circle at 30% 70%, rgba(109,211,255,0.8), rgba(107,122,255,0.45) 45%, transparent 70%);animation:float3 10s ease-in-out infinite}
+    .cv-container {
+      max-width: 950px;
+      margin: 30px auto;
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: 32% 68%;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
 
-		@keyframes float1{0%{transform:translateY(0) translateX(0) scale(1)}50%{transform:translateY(-24px) translateX(18px) scale(1.03)}100%{transform:translateY(0) translateX(0) scale(1)}}
-		@keyframes float2{0%{transform:translateY(0) translateX(0) scale(1)}50%{transform:translateY(20px) translateX(-30px) scale(1.02)}100%{transform:translateY(0) translateX(0) scale(1)}}
-		@keyframes float3{0%{transform:translateY(0) translateX(0) scale(1)}50%{transform:translateY(-16px) translateX(22px) scale(0.98)}100%{transform:translateY(0) translateX(0) scale(1)}}
-		.card{
-			background:var(--card);
-			border-radius:8px;
-			border:2px solid rgba(155,92,246,0.06);
-			box-shadow:0 10px 30px rgba(2,6,23,0.45), 12px 12px 0 rgba(0,0,0,0.06);
-			overflow:hidden;
-			position:relative;z-index:2;
-		}
-		/* borde superior animado (gradiente en movimiento) */
-		.card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--accent),var(--accent-3),var(--accent-2));background-size:200% 100%;animation:gradMove 6s linear infinite}
-		@keyframes gradMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-		.header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:22px 24px;border-bottom:2px solid rgba(139,92,246,0.08);}
-		.header .main{flex:1;min-width:220px;}
-		/* Encabezados con tipografía pixel pero discretos */
-		h1{margin:0;font-size:1.4rem;color:var(--accent-3);font-family:'Press Start 2P',monospace;letter-spacing:0.5px;}
-		.detail{color:var(--muted);font-size:0.95rem;margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-		.actions{display:flex;gap:8px;align-items:center;}
-		/* Botón con estética retro: borde marcado y esquinas menos redondeadas */
-		.btn{
-			background:var(--accent);color:white;padding:8px 12px;border-radius:8px;text-decoration:none;border:0;
-			cursor:pointer;font-weight:700;font-family:'Press Start 2P',monospace;font-size:11px;
-			box-shadow:4px 4px 0 rgba(0,0,0,0.06);display:inline-flex;gap:8px;align-items:center;
-		}
-		.btn:hover{transform:translateY(-2px)}
-		.btn.github{background:linear-gradient(90deg,#0b1226 0%, #111827 100%);padding:8px 10px;border-radius:8px;transition:transform .18s ease, box-shadow .18s ease}
-		.btn.github svg{height:16px;width:16px;filter:drop-shadow(0 1px 0 rgba(0,0,0,0.2));}
-		.btn.github:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 24px rgba(155,92,246,0.16)}
-		.content{display:grid;grid-template-columns:1fr 320px;gap:24px;padding:20px 24px;}
-		.section{margin-bottom:18px;}
-		.section h2{font-size:0.95rem;margin:0 0 8px 0;color:var(--accent-2);font-family:'Press Start 2P',monospace;font-size:12px;padding:6px 8px;border-radius:6px;background:linear-gradient(90deg,rgba(139,92,246,0.08),rgba(255,107,107,0.04))}
-		p.lead{margin:0;color:var(--muted);line-height:1.5;}
-		.list{padding-left:18px;margin:6px 0;color:var(--muted);}
-		.job{background:#fbfdff;border:2px solid rgba(14,74,255,0.04);padding:12px;border-radius:6px;margin-bottom:10px;}
-		.meta{font-size:0.9rem;color:var(--muted);margin-bottom:6px;}
-		.skills{display:flex;flex-direction:column;gap:8px;}
-		.skill{display:flex;flex-direction:column;}
-		.progress{height:12px;background:linear-gradient(90deg,rgba(6,70,217,0.06),rgba(139,92,246,0.03));border-radius:999px;overflow:hidden;border:1px solid rgba(0,0,0,0.03)}
-		.bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-3));width:50%;box-shadow:inset 0 -6px 18px rgba(0,0,0,0.06)}
-		.side{padding:16px;border-left:3px solid rgba(139,92,246,0.08);}
-		.side .card-section{background:#ffffff;padding:12px;border-radius:6px;margin-bottom:12px;box-shadow:0 1px 0 rgba(2,6,23,0.03)}
-		.small{font-size:0.92rem;color:var(--muted)}
-		.footer{padding:12px 20px;border-top:1px solid #f1f5f9;color:var(--muted);font-size:0.9rem;text-align:center}
-		@media(max-width:880px){
-			.content{grid-template-columns:1fr; padding:16px;}
-			.side{border-left:0;padding-top:0}
-			.header{padding:16px;}
-		}
-		/* Print */
-		@media print{
-			body, .container{background:white;}
-			.btn, .actions{display:none}
-			.card{box-shadow:none}
-		}
+    .sidebar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 30px 24px;
+    }
 
-		/* Foto de perfil */
-		.profile-photo{width:84px;height:84px;border-radius:12px;object-fit:cover;border:3px solid rgba(255,255,255,0.06);box-shadow:0 6px 18px rgba(2,6,23,0.18)}
+    .photo {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 20px;
+      border: 4px solid #38bdf8;
+    }
 
-		/* Lightbox simple y centrado */
-		.lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.7);z-index:9999;padding:20px}
-		.lightbox.visible{display:flex}
-		.lightbox img{max-width:92%;max-height:86%;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}
-		.lightbox .lb-close{position:absolute;top:22px;right:22px;background:rgba(255,255,255,0.06);color:white;border:0;padding:8px 10px;border-radius:8px;cursor:pointer}
-	</style>
+    .sidebar h2 {
+      font-size: 16px;
+      margin: 25px 0 10px;
+      color: #38bdf8;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .sidebar p,
+    .sidebar li {
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .sidebar ul {
+      padding-left: 18px;
+    }
+
+    .main {
+      padding: 35px 38px;
+    }
+
+    .name {
+      font-size: 30px;
+      color: #0f172a;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-size: 16px;
+      color: #2563eb;
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      font-size: 17px;
+      color: #0f172a;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 5px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .item {
+      margin-bottom: 16px;
+    }
+
+    .item h3 {
+      font-size: 16px;
+      color: #111827;
+    }
+
+    .item .meta {
+      font-size: 14px;
+      color: #4b5563;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      background: #e0f2fe;
+      color: #075985;
+      padding: 5px 9px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .cv-container {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .cv-container {
+        grid-template-columns: 1fr;
+        margin: 0;
+      }
+
+      .main {
+        padding: 28px 24px;
+      }
+    }
+
+	.pdf-btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.pdf-btn:hover{
+    background:#1d4ed8;
+}
+
+@media print{
+    .pdf-btn{
+        display:none;
+    }
+}
+  </style>
 </head>
+<script>
+function exportPDF() {
+    window.print();
+}
+</script>
 <body>
-	<div class="container">
-		<div class="card" role="article" aria-label="Currículum de Francisco Javier Saravia Saravia">
-			<header class="header">
-				<div class="main">
-					<h1>Francisco Javier Saravia Saravia</h1>
-					<div class="detail">San Jorge, El Salvador • 
-						<a class="btn github" href="https://wa.me/qr/YDMJ2RN5WKYAG1" target="_blank" rel="noopener" title="WhatsApp — 7271-2271">7271-2271</a>
-						<span style="margin:0 8px;color:var(--muted)">•</span>
-						<a class="btn github" href="mailto:pacomoreir@gmail.com" title="Enviar correo — pacomoreir@gmail.com">pacomoreir@gmail.com</a>
-						<span style="margin:0 8px;color:var(--muted)">•</span>
-						<a class="btn github" href="https://github.com/Shadow026" target="_blank" rel="noopener" title="GitHub — pacomoreir">
-							<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-								<path d="M12 .5C5.73.5.75 5.48.75 11.72c0 4.9 3.17 9.06 7.57 10.53.55.1.75-.24.75-.53 0-.26-.01-1-.02-1.96-3.08.67-3.73-1.48-3.73-1.48-.5-1.28-1.22-1.62-1.22-1.62-.99-.68.07-.67.07-.67 1.1.08 1.68 1.12 1.68 1.12.97 1.66 2.55 1.18 3.17.9.1-.7.38-1.18.69-1.45-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.12-2.98-.11-.28-.49-1.42.11-2.96 0 0 .92-.3 3.02 1.13a10.5 10.5 0 0 1 2.75-.37c.93 0 1.87.12 2.75.37 2.09-1.43 3.02-1.13 3.02-1.13.6 1.54.22 2.68.11 2.96.7.78 1.12 1.77 1.12 2.98 0 4.26-2.6 5.2-5.08 5.48.39.33.74.98.74 1.98 0 1.43-.01 2.58-.01 2.93 0 .29.2.64.76.53 4.4-1.47 7.56-5.63 7.56-10.53C23.25 5.48 18.27.5 12 .5z" fill="#fff"/>
-							</svg>
-							<span>GitHub</span>
-						</a>
-					</div>
-					<div class="detail">Fecha de nacimiento: 26 de diciembre de 2001</div>
-				</div>
-				<div class="actions">
-					<!-- Foto profesional -->
-					<img src="foto.jpeg" alt="Foto de Francisco Javier" class="profile-photo" />
-					<button class="btn" onclick="window.print()" title="Imprimir o guardar como PDF">Imprimir / PDF</button>
-				</div>
-			</header>
+  <div class="cv-container">
 
-			<div class="content">
-				<main>
-					<section class="section" id="perfil">
-						<h2>Perfil profesional</h2>
-						<p class="lead">Estudiante de Ingeniería en Sistemas y Redes Informáticas con sólidos conocimientos en hardware, software y ofimática. Experiencia práctica en mantenimiento y ensamblaje de computadoras. Orientado al servicio al cliente, responsable y autodidacta. Busco oportunidad en atención al cliente y ventas de productos tecnológicos.</p>
-					</section>
+    <aside class="sidebar">
+      <img src="foto.jpeg" alt="Foto de Francisco Javier Saravia Saravia" class="photo">
 
-					<section class="section" id="experiencia">
-						<h2>Experiencia laboral</h2>
-						<article class="job">
-							<div class="meta"><strong>Banco Central de Reserva (BCR)</strong> — Censista · Año: 2024</div>
-							<ul class="list">
-								<li>Recolección y verificación de datos.</li>
-								<li>Atención directa al público y registro preciso de información.</li>
-								<li>Cumplimiento eficiente de metas asignadas.</li>
-							</ul>
-							<!-- Botón para ver evidencia del censo -->
-							<div style="margin-top:8px">
-								<button class="btn" onclick="showImage('censo.jpeg')" aria-label="Ver imagen del censo">Ver evidencia del censo</button>
-							</div>
-						</article>
-					</section>
+      <h2>Contacto</h2>
+      <p><strong>Tel:</strong> 7271-2271</p>
+      <p><strong>Email:</strong> pacomoreir@gmail.com</p>
+      <p><strong>Ubicación:</strong> San Jorge, San Miguel, El Salvador</p>
+      <p><strong>GitHub:</strong><br>
+        <a href="https://github.com/Shadow026" target="_blank">github.com/Shadow026</a>
+      </p>
 
-					<section class="section" id="formacion">
-						<h2>Formación académica</h2>
-						<article class="job">
-							<div class="meta"><strong>Ingeniería en Sistemas y Redes Informáticas</strong><br>Universidad Gerardo Barrios – Campus Usulután · Inicio: 2025 – En curso</div>
-							<ul class="list">
-								<li>Reconocimiento: Primer lugar en Feria de Logros Académicos.
-									<!-- Botón para ver diploma -->
-									<div style="margin-top:8px">
-										<button class="btn" onclick="showImage('diploma.jpeg')" aria-label="Ver diploma">Ver diploma</button>
-									</div>
-								</li>
-							</ul>
-						</article>
-					</section>
+      <h2>Habilidades Técnicas</h2>
+      <ul>
+        <li>Soporte técnico informático</li>
+        <li>Mantenimiento de computadoras</li>
+        <li>Ensamblaje de equipos</li>
+        <li>HTML, CSS y JavaScript</li>
+        <li>Node.js y Express.js</li>
+        <li>Java</li>
+        <li>PostgreSQL, MariaDB y SQL Server</li>
+        <li>GitHub</li>
+        <li>Git básico</li>
+        <li>VS Code, NetBeans, pgAdmin</li>
+      </ul>
 
-					<section class="section" id="cursos">
-						<h2>Cursos</h2>
-						<ul class="list">
-							<li>Curso de Automatización con n8n – Platzi (En curso).</li>
-						</ul>
-					</section>
-				</main>
+      <h2>Idiomas</h2>
+      <p>Español: Nativo</p>
+      <p>Inglés: Intermedio</p>
 
-				<aside class="side" aria-label="Información adicional">
-					<div class="card-section">
-						<h2 style="margin:0 0 8px 0;font-size:0.98rem">Habilidades técnicas</h2>
-						<div class="skills">
-							<div class="skill">
-								<div class="small">Ofimática (Microsoft Office)</div>
-								<div class="progress" aria-hidden="true"><div class="bar" style="width:85%"></div></div>
-							</div>
-							<div class="skill">
-								<div class="small">Hardware: mantenimiento y ensamblaje</div>
-								<div class="progress"><div class="bar" style="width:90%"></div></div>
-							</div>
-							<div class="skill">
-								<div class="small">Entornos de programación (VS Code, Visual Studio, NetBeans)</div>
-								<div class="progress"><div class="bar" style="width:70%"></div></div>
-							</div>
-						</div>
-					</div>
+      <h2>Disponibilidad</h2>
+      <p>Medio tiempo</p>
+      <p>Disponible para viajar</p>
+      <p>Sin licencia de conducir</p>
+    </aside>
 
-					<div class="card-section">
-						<h2 style="margin:0 0 8px 0;font-size:0.98rem">Habilidades blandas</h2>
-						<ul class="list">
-							<li>Trabajo en equipo</li>
-							<li>Comunicación efectiva</li>
-							<li>Puntualidad y organización</li>
-							<li>Autodidacta</li>
-						</ul>
-					</div>
+    <main class="main">
+      <h1 class="name">Francisco Javier Saravia Saravia</h1>
+      <p class="title">Estudiante de Ingeniería en Sistemas y Redes Informáticas | Soporte Técnico | Técnico Informático</p>
 
-					<div class="card-section">
-						<h2 style="margin:0 0 8px 0;font-size:0.98rem">Idiomas</h2>
-						<ul class="list">
-							<li>Español: Nativo</li>
-							<li>Inglés: Básico</li>
-						</ul>
-					</div>
+      <section class="section">
+        <h2>Perfil Profesional</h2>
+        <p>
+          Estudiante de segundo año de Ingeniería en Sistemas y Redes Informáticas en la Universidad Gerardo Barrios,
+          actualmente cursando el tercer ciclo académico. Poseo conocimientos en soporte técnico, mantenimiento de
+          equipos informáticos, desarrollo web y gestión de bases de datos.
+        </p>
+        <p>
+          He desarrollado proyectos utilizando HTML, CSS, JavaScript, Node.js, Java y PostgreSQL. Me caracterizo por ser
+          una persona autodidacta, responsable, adaptable y orientada a la resolución de problemas, con vocación de
+          servicio al cliente.
+        </p>
+      </section>
 
-					<div class="card-section">
-						<h2 style="margin:0 0 8px 0;font-size:0.98rem">Información adicional</h2>
-						<ul class="list">
-							<li>Disponibilidad: Medio tiempo (ajustable).</li>
-							<li>Vehículo propio: No.</li>
-							<li>Disponibilidad para viajar o reubicarse: Sí.</li>
-							<li>Referencias: Disponibles a solicitud (BCR).</li>
-						</ul>
-					</div>
-				</aside>
-			</div>
+      <section class="section">
+        <h2>Experiencia Laboral</h2>
+        <div class="item">
+          <h3>Banco Central de Reserva de El Salvador</h3>
+          <p class="meta">Censista | 2024</p>
+          <ul>
+            <li>Recolección y validación de información estadística.</li>
+            <li>Atención y orientación directa al público.</li>
+            <li>Registro y procesamiento de datos.</li>
+            <li>Cumplimiento de objetivos y metas establecidas.</li>
+            <li>Trabajo de campo y gestión documental.</li>
+          </ul>
+        </div>
+      </section>
 
-			<footer class="footer">Francisco Javier Saravia Saravia · pacomoreir@gmail.com</footer>
-		</div>
-	</div>
+      <section class="section">
+        <h2>Formación Académica</h2>
+        <div class="item">
+          <h3>Ingeniería en Sistemas y Redes Informáticas</h3>
+          <p class="meta">Universidad Gerardo Barrios – Campus Usulután | 2025 - Actualidad</p>
+          <ul>
+            <li>Actualmente cursando tercer ciclo académico.</li>
+            <li>Reconocimiento: Primer Lugar en Feria de Logros Académicos.</li>
+          </ul>
+        </div>
+      </section>
 
-		<!-- Lightbox modal para mostrar imágenes -->
-		<div id="lightbox" class="lightbox" role="dialog" aria-hidden="true" aria-label="Visor de imagen" onclick="closeLightbox()">
-			<button class="lb-close btn" onclick="closeLightbox();event.stopPropagation()">Cerrar</button>
-			<img id="lightbox-img" src="" alt="Evidencia" onclick="event.stopPropagation()"/>
-		</div>
+      <section class="section">
+        <h2>Proyectos Destacados</h2>
 
-		<script>
-			function showImage(src){
-				var lb=document.getElementById('lightbox');
-				var img=document.getElementById('lightbox-img');
-				img.src=src;
-				lb.classList.add('visible');
-				lb.setAttribute('aria-hidden','false');
-			}
-			function closeLightbox(){
-				var lb=document.getElementById('lightbox');
-				var img=document.getElementById('lightbox-img');
-				lb.classList.remove('visible');
-				lb.setAttribute('aria-hidden','true');
-				setTimeout(function(){img.src='';},300);
-			}
-			// Cerrar con Escape
-			document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeLightbox(); } });
-		</script>
+        <div class="item">
+          <h3>Sistema Web de Inventario</h3>
+          <p>Aplicación web para gestión de productos, proveedores, ventas y control de existencias.</p>
+          <div class="tag-list">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>CoreWatch</h3>
+          <p>Sistema web orientado al monitoreo, control de equipos informáticos, incidencias y seguimiento de activos tecnológicos.</p>
+          <div class="tag-list">
+            <span class="tag">Node.js</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Railway</span>
+            <span class="tag">Netlify</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>Sistema IECAD</h3>
+          <p>Aplicación para administración y consulta de registros institucionales con almacenamiento y filtrado de información.</p>
+          <div class="tag-list">
+            <span class="tag">Java</span>
+            <span class="tag">Swing</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>Sitio Web Histórico y Cultural de Santiago de María</h3>
+          <p>Portal informativo sobre la historia, cultura y festividades de Santiago de María.</p>
+          <div class="tag-list">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Cursos y Formación Complementaria</h2>
+        <div class="item">
+          <ul>
+            <li><strong>Introducción a Cisco Packet Tracer</strong> — Cisco Networking Academy, finalizado.</li>
+            <li><strong>The Cybersecurity Landscape</strong> — Cisco Networking Academy, en curso.</li>
+            <li><strong>Automatización de Procesos con n8n</strong> — Platzi, en curso.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Habilidades Blandas</h2>
+        <div class="tag-list">
+          <span class="tag">Trabajo en equipo</span>
+          <span class="tag">Comunicación efectiva</span>
+          <span class="tag">Atención al cliente</span>
+          <span class="tag">Adaptabilidad</span>
+          <span class="tag">Resolución de problemas</span>
+          <span class="tag">Responsabilidad</span>
+          <span class="tag">Aprendizaje autodidacta</span>
+        </div>
+      </section>
+    </main>
+
+  </div>
 </body>
 </html>
